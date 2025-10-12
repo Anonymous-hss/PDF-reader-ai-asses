@@ -19,7 +19,7 @@ async def ingest_document(doc_id: str):
         raise HTTPException(status_code=404, detail="Document not found")
     
     # Extract text from PDF
-    pdf_path = f"/tmp/{doc_id}.pdf"
+    pdf_path = os.path.join("uploads", f"{doc_id}.pdf")
     if not os.path.exists(pdf_path):
         raise HTTPException(status_code=404, detail="PDF file not found")
     

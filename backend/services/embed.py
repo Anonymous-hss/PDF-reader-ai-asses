@@ -2,6 +2,9 @@ import google.generativeai as genai
 import os
 from typing import List, Dict
 import asyncio
+from dotenv import load_dotenv
+
+load_dotenv() 
 
 # Configure Gemini
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
