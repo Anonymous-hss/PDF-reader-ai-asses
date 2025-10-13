@@ -1,7 +1,3 @@
-# Complete Setup Guide - PDF Q&A with Gemini API
-
-This guide walks you through setting up the PDF Q&A application with Google Gemini API from scratch.
-
 ## Step 1: Get Gemini API Key
 
 1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
@@ -84,7 +80,7 @@ This guide walks you through setting up the PDF Q&A application with Google Gemi
 3. For development: Click **"Allow Access from Anywhere"** (0.0.0.0/0)
 4. For production: Add your server's IP address
 
-## Step 3: Install Prerequisites
+## Install Prerequisites
 
 ### Install Node.js & pnpm
 
@@ -113,7 +109,7 @@ python --version # Should be 3.11+
 
 \`\`\`
 
-## Step 4: Backend Setup
+## Backend Setup
 
 ### Navigate to Backend
 
@@ -292,121 +288,3 @@ Go to: http://localhost:3000
 1. Click the speaker icon on any message
 2. Listen to the response
 3. Uses your browser's built-in TTS
-
-## Troubleshooting
-
-### Backend Won't Start
-
-**Error: "GEMINI_API_KEY not found"**
-
-- Check `.env` file exists in `backend/` directory
-- Verify API key is correct
-- Make sure there are no spaces around the `=` sign
-
-**Error: "MongoDB connection failed"**
-
-- Check connection string is correct
-- Verify username and password
-- Check Network Access in MongoDB Atlas
-- Make sure you replaced `<username>` and `<password>`
-
-**Error: "Port 8000 already in use"**
-
-- Kill the process: `lsof -ti:8000 | xargs kill -9` (macOS/Linux)
-- Or use a different port: `uvicorn main:app --port 8001`
-
-### Frontend Won't Start
-
-**Error: "Port 3000 already in use"**
-
-- Kill the process or use different port:
-  \`\`\`bash
-  pnpm dev -p 3001
-  \`\`\`
-- Update `ALLOWED_ORIGINS` in backend `.env` to include new port
-
-**Error: "Failed to fetch"**
-
-- Make sure backend is running on port 8000
-- Check `NEXT_PUBLIC_API_URL` in `.env.local`
-- Try opening http://localhost:8000/api/health directly
-
-### Upload Issues
-
-**Error: "File too large"**
-
-- Check `MAX_UPLOAD_MB` in backend `.env`
-- Default is 25MB
-
-**Error: "Failed to extract text"**
-
-- PDF might be image-based (scanned)
-- Try a different PDF with selectable text
-
-### Vector Search Not Working
-
-**Error: "No relevant chunks found"**
-
-- Check vector search index is created
-- Verify index name is `vector_search_index`
-- **IMPORTANT**: Ensure `numDimensions: 768` (Gemini uses 768, not 1536)
-- Wait a few minutes after creating index
-
-### Voice Not Working
-
-**Microphone not working:**
-
-- Check browser permissions (click lock icon in address bar)
-- Voice input requires HTTPS in production (localhost is OK)
-- Try Chrome or Edge for best compatibility
-
-**TTS not working:**
-
-- Check browser supports Speech Synthesis API
-- Try different browser
-- Check system volume is not muted
-
-## Next Steps
-
-### Customize the App
-
-- Edit `app/page.tsx` to change home page
-- Modify `components/chat-window.tsx` for chat UI
-- Update `backend/services/rag.py` to adjust RAG behavior
-
-### Deploy to Production
-
-See `README.md` for deployment instructions:
-
-- Backend: Railway or Render
-- Frontend: Vercel
-- Database: MongoDB Atlas (already cloud-hosted)
-
-### Add Features
-
-- User authentication
-- Multiple document support
-- Export chat history
-- Custom embeddings
-- Fine-tuned models
-
-## Getting Help
-
-- Check `README.md` for API documentation
-- Check `ARCHITECTURE.md` for system design
-- Open an issue on GitHub
-- Check Gemini API docs: https://ai.google.dev/docs
-
-## Summary
-
-You now have a fully functional PDF Q&A system with:
-
-- ✅ Google Gemini API for embeddings and chat
-- ✅ MongoDB Atlas for vector search
-- ✅ FastAPI backend
-- ✅ Next.js frontend
-- ✅ Voice input/output
-- ✅ Source citations
-- ✅ Streaming responses
-
-Happy coding! 🚀
